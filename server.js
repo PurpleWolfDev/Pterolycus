@@ -4,16 +4,13 @@ const fs = require("fs");
 const WebSocket = require("ws");
 const { SerialPort } = require("serialport");
 const { ReadlineParser } = require("@serialport/parser-readline");
-
-// ===== SERIAL SETUP =====
 const port = new SerialPort({
-  path: "COM4",      // 🔴 CHANGE THIS TO YOUR ESP-01 PORT
+  path: "COM4",      
   baudRate: 9600,
 });
 
 const parser = port.pipe(new ReadlineParser({ delimiter: "\n" }));
 
-// ===== WEBSERVER =====
 const app = express();
 const server = http.createServer(app);
 let prevString = "";
