@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Drone Telemetry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🛸 DRONE TELEMETRY HUD</h1>
+
+<div class="hud-wrapper">
+  <div class="hud">
+
+    <div class="hud-wrapper">
+
+  <svg id="droneSVG" width="500" height="500" viewBox="0 0 500 500">
+
+    <!-- ARMS (TRUE X) -->
+    <line x1="250" y1="250" x2="80"  y2="80"  stroke="#333" stroke-width="8"/>
+    <line x1="250" y1="250" x2="420" y2="80"  stroke="#333" stroke-width="8"/>
+    <line x1="250" y1="250" x2="420" y2="420" stroke="#333" stroke-width="8"/>
+    <line x1="250" y1="250" x2="80"  y2="420" stroke="#333" stroke-width="8"/>
+
+    <!-- CENTER BODY -->
+    <rect x="180" y="180" width="140" height="140" rx="14"
+          fill="#0e0e0e" stroke="#00ffcc" stroke-width="2"/>
+
+    <!-- CENTER TEXT -->
+    <text x="250" y="215" fill="#00ffcc" text-anchor="middle" font-size="14">
+      Pitch: <tspan id="pitch">0</tspan>
+    </text>
+
+    <text x="250" y="235" fill="#00ffcc" text-anchor="middle" font-size="14">
+      Roll: <tspan id="roll">0</tspan>
+    </text>
+
+    <line x1="205" y1="245" x2="295" y2="245" stroke="#aaa"/>
+
+    <text x="250" y="265" fill="#00ffcc" text-anchor="middle" font-size="14">
+      P-Corr: <tspan id="pcorr">0</tspan>
+    </text>
+
+    <text x="250" y="285" fill="#00ffcc" text-anchor="middle" font-size="14">
+      R-Corr: <tspan id="rcorr">0</tspan>
+    </text>
+
+    <!-- MOTOR M1 -->
+<circle id="fr" cx="420" cy="80" r="22" fill="green"/>
+<text id="m3txt" x="420" y="86" fill="black" text-anchor="middle" font-size="12" font-weight="bold">0%</text>
+<text x="420" y="115" fill="#aaa" text-anchor="middle" font-size="10">FR</text>
+
+<!-- MOTOR M2 -->
+<circle id="br" cx="420" cy="420" r="22" fill="green"/>
+<text id="m2txt" x="420" y="426" fill="black" text-anchor="middle" font-size="12" font-weight="bold">0%</text>
+<text x="420" y="455" fill="#aaa" text-anchor="middle" font-size="10">BR</text>
+
+<!-- MOTOR M3 -->
+<circle id="bl" cx="80" cy="420" r="22" fill="green"/>
+<text id="m4txt" x="80" y="426" fill="black" text-anchor="middle" font-size="12" font-weight="bold">100%</text>
+<text x="80" y="455" fill="#aaa" text-anchor="middle" font-size="10">BL</text>
+
+<!-- MOTOR M4 -->
+<circle id="fl" cx="80" cy="80" r="22" fill="green"/>
+<text id="m1txt" x="80" y="86" fill="black" text-anchor="middle" font-size="12" font-weight="bold">0%</text>
+<text x="80" y="115" fill="#aaa" text-anchor="middle" font-size="10">FL</text>
+
+  </svg>
+
+</div>
+
+
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
